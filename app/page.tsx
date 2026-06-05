@@ -9,6 +9,7 @@ import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
 import FloatingWhatsapp from "@/components/FloatingWhatsapp";
 import Reveal from "@/components/Reveal";
+import { Analytics } from '@vercel/analytics/next';
 
 export default function Home() {
   return (
@@ -47,6 +48,7 @@ export default function Home() {
 
       <Footer />
       <FloatingWhatsapp />
+      <Analytics />
     </>
   );
 }
