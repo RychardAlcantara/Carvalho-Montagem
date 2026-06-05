@@ -1,10 +1,30 @@
+import Image from "next/image";
+
 const gallery = [
-  ["🚪", "Guarda-Roupa"],
-  ["🍳", "Cozinha Planejada"],
-  ["📺", "Painel TV"],
-  ["💼", "Escritório"],
-  ["🛏️", "Quarto Completo"],
-  ["🔩", "Reparos"],
+  {
+    image: "/portfolio/guarda-roupa.jpeg",
+    title: "Guarda-Roupa",
+  },
+  {
+    image: "/portfolio/cozinha.jpeg",
+    title: "Cozinha Planejada",
+  },
+  {
+    image: "/portfolio/painel-tv.jpeg",
+    title: "Painel TV",
+  },
+  {
+    image: "/portfolio/escritorio.jpeg",
+    title: "Escritório",
+  },
+  {
+    image: "/portfolio/quarto.jpeg",
+    title: "Quarto Completo",
+  },
+  {
+    image: "/portfolio/reparos.jpeg",
+    title: "Reparos",
+  },
 ];
 
 export default function Gallery() {
@@ -15,48 +35,31 @@ export default function Gallery() {
           Portfólio
         </span>
 
-        <h2 className="
-          text-4xl
-          md:text-6xl
-          font-black
-          uppercase
-          mt-4
-          mb-12
-          ">
+        <h2 className="text-4xl md:text-6xl font-black uppercase mt-4 mb-12">
           Trabalhos
           <br />
           Realizados
         </h2>
 
-        <div className="
-          grid
-          grid-cols-1
-          sm:grid-cols-2
-          lg:grid-cols-3
-          gap-4
-          ">
-          {gallery.map(([icon, title]) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {gallery.map((item) => (
             <div
-              key={title}
-              className="
-              h-52
-              md:h-64
-              bg-gradient-to-br
-              from-zinc-800
-              to-zinc-950
-              rounded-xl
-              flex
-              flex-col
-              items-center
-              justify-center
-              "
+              key={item.title}
+              className="group relative overflow-hidden rounded-xl h-72"
             >
-              <div className="text-4xl md:text-5xl mb-4">
-                {icon}
-              </div>
+              <Image
+                src={item.image}
+                alt={item.title}
+                fill
+                className="object-cover transition duration-500 group-hover:scale-110"
+              />
 
-              <div className="uppercase tracking-wider text-zinc-300">
-                {title}
+              <div className="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition" />
+
+              <div className="absolute bottom-0 left-0 right-0 p-5">
+                <h3 className="text-white font-bold text-xl uppercase">
+                  {item.title}
+                </h3>
               </div>
             </div>
           ))}
